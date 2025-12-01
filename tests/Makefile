@@ -39,7 +39,7 @@ $(BIND)\unittests.exe : $(OBJD)\main.obj \
                         $(OBJD)\corruptor.obj \
                         $(OBJD)\process_helpers.obj \
                         $(OBJD)\payload.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\main.obj \
         $(OBJD)\test_module_api.obj \
         $(OBJD)\test_image_api.obj \

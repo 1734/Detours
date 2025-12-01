@@ -32,7 +32,7 @@ dirs:
 $(BIND)\commem.obj : commem.cpp
 
 $(BIND)\commem.exe : $(OBJD)\commem.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\commem.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\commem.obj \
         /link $(LINKFLAGS) $(LIBS) ole32.lib /subsystem:console
 
 $(OBJD)\commem.bsc : $(OBJD)\commem.obj

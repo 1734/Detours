@@ -31,7 +31,7 @@ $(OBJD)\ogldet.res : ogldet.rc
 
 $(BIND)\ogldet$(DETOURS_BITS).dll $(BIND)\ogldet$(DETOURS_BITS).lib: \
         $(OBJD)\ogldet.obj $(OBJD)\ogldet.res $(DEPS)
-    cl /LD $(CFLAGS) /Fe$(@R).dll /Fd$(@R).pdb \
+    clang-cl /LD $(CFLAGS) /Fe$(@R).dll /Fd$(@R).pdb \
         $(OBJD)\ogldet.obj $(OBJD)\ogldet.res \
         /link $(LINKFLAGS) /subsystem:console \
         /export:DetourFinishHelperProcess,@1,NONAME \
@@ -44,7 +44,7 @@ $(OBJD)\ogldet$(DETOURS_BITS).bsc : $(OBJD)\ogldet.obj
 $(OBJD)\testogl.obj : testogl.cpp
 
 $(BIND)\testogl.exe : $(OBJD)\testogl.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\testogl.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\testogl.obj \
         /link $(LINKFLAGS) $(LIBS) opengl32.lib \
         /subsystem:console
 

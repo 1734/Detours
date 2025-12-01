@@ -92,7 +92,7 @@ dirs:
 $(OBJD)\talloc.obj : talloc.cpp
 
 $(BIND)\talloc.exe : $(OBJD)\talloc.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\talloc.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\talloc.obj \
         /link $(LINKFLAGS) $(LIBS) \
         $(BIND)\tdll1x$(DETOURS_BITS).lib \
         $(BIND)\tdll2x$(DETOURS_BITS).lib \
@@ -112,7 +112,7 @@ $(OBJD)\tdll1x.obj : tdll1x.cpp
 
 # /noentry keeps the .dlls small, so they all fit at their bases
 $(BIND)\tdll1x$(DETOURS_BITS).dll : $(OBJD)\tdll1x.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\tdll1x.obj /LD \
         /link $(LINKFLAGS:/profile=/fixed) $(LIBS) \
         /subsystem:windows \
@@ -126,7 +126,7 @@ $(OBJD)\tdll2x.obj : tdll2x.cpp
 
 # /noentry keeps the .dlls small, so they all fit at their bases
 $(BIND)\tdll2x$(DETOURS_BITS).dll : $(OBJD)\tdll2x.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\tdll2x.obj /LD \
         /link $(LINKFLAGS:/profile=/fixed) $(LIBS) \
         /subsystem:console \
@@ -140,7 +140,7 @@ $(OBJD)\tdll3x.obj : tdll3x.cpp
 
 # /noentry keeps the .dlls small, so they all fit at their bases
 $(BIND)\tdll3x$(DETOURS_BITS).dll : $(OBJD)\tdll3x.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\tdll3x.obj /LD \
         /link $(LINKFLAGS:/profile=/fixed) $(LIBS) \
         /subsystem:console \
@@ -154,7 +154,7 @@ $(OBJD)\tdll4x.obj : tdll4x.cpp
 
 # /noentry keeps the .dlls small, so they all fit at their bases
 $(BIND)\tdll4x$(DETOURS_BITS).dll : $(OBJD)\tdll4x.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\tdll4x.obj /LD \
         /link $(LINKFLAGS:/profile=/fixed) $(LIBS) \
         /subsystem:console \
@@ -169,7 +169,7 @@ $(OBJD)\tdll5x.obj : tdll5x.cpp
 
 # /noentry keeps the .dlls small, so they all fit at their bases
 $(BIND)\tdll5x$(DETOURS_BITS).dll : $(OBJD)\tdll5x.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\tdll5x.obj /LD \
         /link $(LINKFLAGS:/profile=/fixed) $(LIBS) \
         /subsystem:console \
@@ -183,7 +183,7 @@ $(OBJD)\tdll6x.obj : tdll6x.cpp
 
 # /noentry keeps the .dlls small, so they all fit at their bases
 $(BIND)\tdll6x$(DETOURS_BITS).dll : $(OBJD)\tdll6x.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\tdll6x.obj /LD \
         /link $(LINKFLAGS:/profile=/fixed) $(LIBS) \
         /subsystem:console \
@@ -198,7 +198,7 @@ $(OBJD)\tdll7x.obj : tdll7x.cpp
 
 # /noentry keeps the .dlls small, so they all fit at their bases
 $(BIND)\tdll7x$(DETOURS_BITS).dll : $(OBJD)\tdll7x.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\tdll7x.obj /LD \
         /link $(LINKFLAGS:/profile=/fixed) $(LIBS) \
         /subsystem:console \
@@ -213,7 +213,7 @@ $(OBJD)\tdll8x.obj : tdll8x.cpp
 
 # /noentry keeps the .dlls small, so they all fit at their bases
 $(BIND)\tdll8x$(DETOURS_BITS).dll : $(OBJD)\tdll8x.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\tdll8x.obj /LD \
         /link $(LINKFLAGS:/profile=/fixed) $(LIBS) \
         /subsystem:console \
@@ -228,7 +228,7 @@ $(OBJD)\tdll9x.obj : tdll9x.cpp
 
 # /noentry keeps the .dlls small, so they all fit at their bases
 $(BIND)\tdll9x$(DETOURS_BITS).dll : $(OBJD)\tdll9x.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\tdll9x.obj /LD \
         /link $(LINKFLAGS:/profile=/fixed) $(LIBS) \
         /subsystem:console \

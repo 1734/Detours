@@ -45,7 +45,7 @@ $(OBJD)\tstman.res : tstman.rc
 
 $(BIND)\tstman$(DETOURS_BITS).dll $(BIND)\tstman$(DETOURS_BITS).lib: \
         $(OBJD)\tstman.obj $(OBJD)\tstman.res $(DEPS)
-    cl /LD $(CFLAGS) /Fe$(@R).dll /Fd$(@R).pdb \
+    clang-cl /LD $(CFLAGS) /Fe$(@R).dll /Fd$(@R).pdb \
         $(OBJD)\tstman.obj $(OBJD)\tstman.res \
         /link $(LINKFLAGS) /subsystem:console \
         /export:DetourFinishHelperProcess,@1,NONAME \
@@ -58,7 +58,7 @@ $(OBJD)\tstman$(DETOURS_BITS).bsc : tstman.obj
 $(OBJD)\tryman.obj : tryman.cpp
 
 $(BIND)\tryman$(DETOURS_BITS).exe : $(OBJD)\tryman.obj $(DEPS) $(BIND)\tstman$(DETOURS_BITS).lib
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\tryman.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\tryman.obj \
         /link $(LINKFLAGS) $(LIBS) $(BIND)\tstman$(DETOURS_BITS).lib \
         /subsystem:console
 
@@ -68,7 +68,7 @@ $(OBJD)\tryman$(DETOURS_BITS).bsc : $(OBJD)\tryman.obj
 $(OBJD)\size.obj : size.cpp
 
 $(BIND)\size$(DETOURS_BITS).exe : $(OBJD)\size.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\size.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\size.obj \
         /link $(LINKFLAGS) $(LIBS) \
         /subsystem:console /fixed:no
 

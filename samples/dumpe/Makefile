@@ -32,7 +32,7 @@ dirs:
 $(OBJD)\dumpe.obj : dumpe.cpp
 
 $(BIND)\dumpe.exe : $(OBJD)\dumpe.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\dumpe.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\dumpe.obj \
         /link $(LINKFLAGS) $(LIBS) \
         /subsystem:console
 

@@ -36,7 +36,7 @@ dirs:
 $(OBJD)\impmunge.obj : impmunge.cpp
 
 $(BIND)\impmunge.exe : $(OBJD)\impmunge.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\impmunge.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\impmunge.obj \
         /link $(LINKFLAGS) $(LIBS) imagehlp.lib /subsystem:console
 
 $(OBJD)\impmunge.bsc : $(OBJD)\impmunge.obj

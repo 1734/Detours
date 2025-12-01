@@ -42,7 +42,7 @@ dirs:
 $(OBJD)\trcbld.obj : trcbld.cpp
 $(OBJD)\trcbld.res : trcbld.rc
 $(BIND)\trcbld$(DETOURS_BITS).dll : $(OBJD)\trcbld.obj $(OBJD)\trcbld.res $(DEPS)
-    cl /LD $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl /LD $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\trcbld.obj $(OBJD)\trcbld.res \
         /link $(LINKFLAGS) /release /subsystem:console \
         /export:DetourFinishHelperProcess,@1,NONAME \
@@ -54,7 +54,7 @@ $(OBJD)\trcbld$(DETOURS_BITS).bsc : $(OBJD)\trcbld.obj
 $(OBJD)\tracebld.obj : tracebld.cpp
 
 $(BIND)\tracebld.exe : $(OBJD)\tracebld.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\tracebld.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\tracebld.obj \
         /link $(LINKFLAGS) $(LIBS) \
         /subsystem:console /fixed:no
 
@@ -127,7 +127,7 @@ test2: all
     -del log.foo.xml
     -mkdir obj
     cmd.exe /c "set Foo=BAR&&cmd.exe /c echo. FOO=%Foo%"
-    cl /LD $(CFLAGS) /Tp<< @<<obj\response.txt > log.foo.xml
+    clang-cl /LD $(CFLAGS) /Tp<< @<<obj\response.txt > log.foo.xml
 #include <windows.h>
 <<
 /Feobj\tbtest.exe /Fd$(@R).pdb $(DET_SRC)
@@ -136,7 +136,7 @@ test2: all
 <<NOKEEP
     type $(BIND)\trcbld.cpp | findstr CreateFile
     echo int main() { return 0; } > obj\test.cpp
-    cl /c /Foobj\test.obj obj\test.cpp
+    clang-cl /c /Foobj\test.obj obj\test.cpp
     -del tbtest.* 2>nul
 
 test3: all
@@ -150,7 +150,7 @@ test3: all
 test4: all
     -del log.*.xml 2>nul
     echo int main() { return 0; } > obj\test.cpp
-    $(BIND)\tracebld.exe /o:log cl /c /Foobj\test.obj obj\test.cpp
+    $(BIND)\tracebld.exe /o:log clang-cl /c /Foobj\test.obj obj\test.cpp
     @echo -------- Log from log.00000000 ---------------------
     type log.00000000.xml
 

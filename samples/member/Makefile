@@ -32,7 +32,7 @@ dirs:
 $(OBJD)\member.obj : member.cpp
 
 $(BIND)\member.exe : $(OBJD)\member.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\member.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\member.obj \
         /link $(LINKFLAGS) $(LIBS) /subsystem:console
 
 $(OBJD)\member.bsc : $(OBJD)\member.obj

@@ -34,7 +34,7 @@ dirs:
 
 !IF "$(DETOURS_TARGET_PROCESSOR)" == "X86"
 $(OBJD)\disasm.obj : x86.cpp
-    cl $(CFLAGS) /Fe$@ /FAcs /Fa$(OBJD)\x86.lst \
+    clang-cl $(CFLAGS) /Fe$@ /FAcs /Fa$(OBJD)\x86.lst \
         /Fd$(@R).pdb /Fo$(OBJD)\disasm.obj /c x86.cpp
 !ELSEIF "$(DETOURS_TARGET_PROCESSOR)" == "X64" || "$(DETOURS_TARGET_PROCESSOR)" == "ARM64EC"
 $(OBJD)\disasm.obj : x64.asm
@@ -50,7 +50,7 @@ $(OBJD)\disasm.obj : arm.asm
 $(BIND)\disas.obj : disas.cpp
 
 $(BIND)\disas.exe : $(OBJD)\disas.obj $(OBJD)\disasm.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /FAcs /Fa$(OBJD)\disas.lst /Fd$(@R).pdb \
+    clang-cl $(CFLAGS) /Fe$@ /FAcs /Fd$(@R).pdb \
         $(OBJD)\disas.obj $(OBJD)\disasm.obj \
         /link $(LINKFLAGS) $(LIBS) /subsystem:console /entry:WinMainCRTStartup
 

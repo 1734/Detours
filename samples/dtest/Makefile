@@ -38,7 +38,7 @@ $(OBJD)\dtarge.res : dtarge.rc
 
 $(BIND)\dtarge$(DETOURS_BITS).dll $(BIND)\dtarge$(DETOURS_BITS).lib: \
         $(OBJD)\dtarge.obj $(OBJD)\dtarge.res $(DEPS)
-    cl /LD $(CFLAGS) \
+    clang-cl /LD $(CFLAGS) \
         /Fe$(@R).dll \
         /Fd$(@R).pdb \
         $(OBJD)\dtarge.obj $(OBJD)\dtarge.res \
@@ -70,7 +70,7 @@ $(OBJD)\dtarge$(DETOURS_BITS).bsc : $(OBJD)\dtarge.obj
 $(OBJD)\dtest.obj : dtest.cpp
 
 $(BIND)\dtest.exe : $(OBJD)\dtest.obj $(BIND)\dtarge$(DETOURS_BITS).lib $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\dtest.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\dtest.obj \
         /link $(LINKFLAGS) $(LIBS) $(BIND)\dtarge$(DETOURS_BITS).lib \
         /subsystem:console /entry:WinMainCRTStartup
 

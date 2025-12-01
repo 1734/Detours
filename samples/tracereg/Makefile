@@ -37,7 +37,7 @@ $(OBJD)\trcreg.obj : trcreg.cpp
 $(OBJD)\trcreg.res : trcreg.rc
 
 $(BIND)\trcreg$(DETOURS_BITS).dll : $(OBJD)\trcreg.obj $(OBJD)\trcreg.res $(DEPS)
-    cl /LD $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl /LD $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\trcreg.obj $(OBJD)\trcreg.res \
         /link $(LINKFLAGS) /subsystem:console \
         /export:DetourFinishHelperProcess,@1,NONAME \

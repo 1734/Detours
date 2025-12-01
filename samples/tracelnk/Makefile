@@ -41,7 +41,7 @@ $(OBJD)\trclnk.obj : trclnk.cpp
 $(OBJD)\trclnk.res : trclnk.rc
 
 $(BIND)\trclnk$(DETOURS_BITS).dll : $(OBJD)\trclnk.obj $(OBJD)\trclnk.res $(DEPS)
-    cl /LD $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl /LD $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\trclnk.obj $(OBJD)\trclnk.res \
         /link $(LINKFLAGS) /subsystem:console \
         /export:DetourFinishHelperProcess,@1,NONAME \

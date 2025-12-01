@@ -33,7 +33,7 @@ $(OBJD)\excep.obj : excep.cpp
 $(OBJD)\firstexc.obj : firstexc.cpp
 
 $(BIND)\excep.exe : $(OBJD)\excep.obj $(OBJD)\firstexc.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\excep.obj $(OBJD)\firstexc.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\excep.obj $(OBJD)\firstexc.obj \
         /link $(LINKFLAGS) $(LIBS) /subsystem:console /entry:WinMainCRTStartup
 
 $(OBJD)\excep.bsc : $(OBJD)\excep.obj

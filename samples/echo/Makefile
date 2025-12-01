@@ -35,7 +35,7 @@ $(OBJD)\echofx.res : echofx.rc
 
 $(BIND)\echofx$(DETOURS_BITS).dll $(BIND)\echofx$(DETOURS_BITS).lib: \
         $(OBJD)\echofx.obj $(OBJD)\echofx.res $(DEPS) $(BIND)\echonul.lib
-    cl /LD $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl /LD $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\echofx.obj $(OBJD)\echofx.res \
         /link $(LINKFLAGS) /subsystem:console \
         /export:DetourFinishHelperProcess,@1,NONAME \
@@ -49,7 +49,7 @@ $(OBJD)\echonul.obj : echonul.cpp
 $(OBJD)\main.obj : main.cpp
 
 $(BIND)\echonul.exe $(BIND)\echonul.lib: $(OBJD)\main.obj $(OBJD)\echonul.obj
-    cl $(CFLAGS) /Zl /Fe$(BIND)\echonul.exe /Fd$(@R).pdb \
+    clang-cl $(CFLAGS) /Zl /Fe$(BIND)\echonul.exe /Fd$(@R).pdb \
         $(OBJD)\main.obj $(OBJD)\echonul.obj \
         /link $(LINKFLAGS) \
         /export:Echo \

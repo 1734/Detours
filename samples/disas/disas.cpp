@@ -238,7 +238,7 @@ BOOL CALLBACK ExportCallback(_In_opt_ PVOID pContext,
     (void)nOrdinal;
     (void)pCode;
 
-    (VOID) new BasicBlockLink((PBYTE)pCode, pszName ? pszName : "[NO NAME]");
+    (VOID) new BasicBlockLink((PBYTE)pCode, (PCHAR)(pszName ? pszName : "[NO NAME]"));
     return TRUE;
 }
 #endif // DETOURS_X86 || DETOURS_X64

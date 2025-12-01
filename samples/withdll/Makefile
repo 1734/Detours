@@ -37,7 +37,7 @@ dirs:
 $(OBJD)\withdll.obj : withdll.cpp
 
 $(BIND)\withdll.exe : $(OBJD)\withdll.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\withdll.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\withdll.obj \
         /link $(LINKFLAGS) $(LIBS) /subsystem:console
 
 $(OBJD)\withdll.bsc : $(OBJD)\withdll.obj

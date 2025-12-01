@@ -45,7 +45,7 @@ $(OBJD)\wrotei.res : wrotei.rc
 
 $(BIND)\wrotei$(DETOURS_BITS).dll $(BIND)\wrotei$(DETOURS_BITS).lib: \
         $(OBJD)\wrotei.obj $(OBJD)\wrotei.res $(DEPS)
-    cl /LD $(CFLAGS) /Fe$(@R).dll /Fd$(@R).pdb \
+    clang-cl /LD $(CFLAGS) /Fe$(@R).dll /Fd$(@R).pdb \
         $(OBJD)\wrotei.obj $(OBJD)\wrotei.res \
         /link $(LINKFLAGS) /subsystem:console \
         /export:DetourFinishHelperProcess,@1,NONAME \
@@ -57,7 +57,7 @@ $(OBJD)\wrotei$(DETOURS_BITS).bsc : $(OBJD)\wrotei.obj
 $(OBJD)\comeasy.obj : comeasy.cpp
 
 $(BIND)\comeasy.exe : $(OBJD)\comeasy.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\comeasy.obj \
         /link $(LINKFLAGS) $(LIBS) ole32.lib \
         /subsystem:console /fixed:no

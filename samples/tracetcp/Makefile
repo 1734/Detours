@@ -31,7 +31,7 @@ $(OBJD)\trctcp.obj: trctcp.cpp
 $(OBJD)\trctcp.res: trctcp.rc
 
 $(BIND)\trctcp$(DETOURS_BITS).dll: $(OBJD)\trctcp.obj $(OBJD)\trctcp.res $(DEPS)
-    cl /LD $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl /LD $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\trctcp.obj $(OBJD)\trctcp.res \
         /link $(LINKFLAGS) /subsystem:console \
         /export:DetourFinishHelperProcess,@1,NONAME \

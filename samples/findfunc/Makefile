@@ -51,7 +51,7 @@ $(OBJD)\target.res : target.rc
 
 $(BIND)\target$(DETOURS_BITS).dll $(BIND)\target$(DETOURS_BITS).lib: \
         $(OBJD)\target.obj $(OBJD)\target.res $(DEPS)
-    cl /LD $(CFLAGS) /Fe$(@R).dll /Fd$(@R).pdb \
+    clang-cl /LD $(CFLAGS) /Fe$(@R).dll /Fd$(@R).pdb \
         $(OBJD)\target.obj $(OBJD)\target.res \
         /link $(LINKFLAGS) /subsystem:console \
         /export:Target \
@@ -67,7 +67,7 @@ $(OBJD)\extend.res : extend.rc
 
 $(BIND)\extend$(DETOURS_BITS).dll $(BIND)\extend$(DETOURS_BITS).lib: \
         $(OBJD)\extend.obj $(OBJD)\extend.res $(DEPS)
-    cl /LD $(CFLAGS) /Fe$(@R).dll /Fd$(@R).pdb \
+    clang-cl /LD $(CFLAGS) /Fe$(@R).dll /Fd$(@R).pdb \
         $(OBJD)\extend.obj $(OBJD)\extend.res \
         /link $(LINKFLAGS) /subsystem:console \
         /export:DetourFinishHelperProcess,@1,NONAME \
@@ -80,7 +80,7 @@ $(OBJD)\extend$(DETOURS_BITS).bsc : $(OBJD)\extend.obj
 $(OBJD)\findfunc.obj : findfunc.cpp
 
 $(BIND)\findfunc.exe : $(OBJD)\findfunc.obj $(BIND)\target$(DETOURS_BITS).lib $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\findfunc.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\findfunc.obj \
         /link $(LINKFLAGS) $(LIBS) \
         /subsystem:console /fixed:no $(BIND)\target$(DETOURS_BITS).lib
 
@@ -90,7 +90,7 @@ $(OBJD)\findfunc.bsc : $(OBJD)\findfunc.obj
 $(OBJD)\symtest.obj : symtest.cpp
 
 $(BIND)\symtest.exe : $(OBJD)\symtest.obj $(BIND)\target$(DETOURS_BITS).lib $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\symtest.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\symtest.obj \
         /link $(LINKFLAGS) $(LIBS) \
         /subsystem:console /fixed:no $(BIND)\target$(DETOURS_BITS).lib
 

@@ -109,7 +109,7 @@ $(OBJD)\cping.bsc : $(OBJS)
     bscmake /v /n /o $@ $(OBJS:.obj=.sbr)
 
 $(BIND)\cping.exe : $(OBJS) $(DEPS)
-    cl $(CFLAGS) /Fe$@ $(OBJS) /link $(LINKFLAGS) \
+    clang-cl $(CFLAGS) /Fe$@ $(OBJS) /link $(LINKFLAGS) \
         /subsystem:console $(LIBS)
 
 $(OBJD)\cping.obj: cping.cpp $(OBJD)\iping.h

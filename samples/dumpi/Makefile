@@ -32,7 +32,7 @@ dirs:
 $(OBJD)\dumpi.obj : dumpi.cpp
 
 $(BIND)\dumpi.exe : $(OBJD)\dumpi.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\dumpi.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\dumpi.obj \
         /link $(LINKFLAGS) $(LIBS) \
         /subsystem:console
 

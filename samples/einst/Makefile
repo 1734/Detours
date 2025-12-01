@@ -58,7 +58,7 @@ dirs:
 $(OBJD)\einst.obj : einst.cpp
 
 $(BIND)\einst.exe : $(OBJD)\einst.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\einst.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\einst.obj \
         /link $(LINKFLAGS) $(LIBS) \
         $(BIND)\edll1x$(DETOURS_BITS).lib $(BIND)\edll2x$(DETOURS_BITS).lib $(BIND)\edll3x$(DETOURS_BITS).lib \
         /subsystem:console /entry:WinMainCRTStartup
@@ -69,7 +69,7 @@ $(OBJD)\einst.bsc : $(OBJD)\einst.obj
 $(OBJD)\edll1x.obj : edll1x.cpp
 
 $(BIND)\edll1x$(DETOURS_BITS).dll : $(OBJD)\edll1x.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\edll1x.obj /LD \
         /link $(LINKFLAGS) $(LIBS) \
         /subsystem:windows \
@@ -81,7 +81,7 @@ $(OBJD)\edll1x$(DETOURS_BITS).bsc : $(OBJD)\edll1x.obj
 $(OBJD)\edll2x.obj : edll2x.cpp
 
 $(BIND)\edll2x$(DETOURS_BITS).dll : $(OBJD)\edll2x.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\edll2x.obj /LD \
         /link $(LINKFLAGS) $(LIBS) \
         /subsystem:console \
@@ -93,7 +93,7 @@ $(OBJD)\edll2x$(DETOURS_BITS).bsc : $(OBJD)\edll2x.obj
 $(OBJD)\edll3x.obj : edll3x.cpp
 
 $(BIND)\edll3x$(DETOURS_BITS).dll : $(OBJD)\edll3x.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\edll3x.obj /LD \
         /link $(LINKFLAGS) $(LIBS) \
         /subsystem:console \

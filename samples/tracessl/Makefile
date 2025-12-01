@@ -31,7 +31,7 @@ $(OBJD)\trcssl.obj : trcssl.cpp
 $(OBJD)\trcssl.res : trcssl.rc
 
 $(BIND)\trcssl$(DETOURS_BITS).dll : $(OBJD)\trcssl.obj $(OBJD)\trcssl.res $(DEPS)
-    cl /LD $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl /LD $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\trcssl.obj $(OBJD)\trcssl.res \
         /link $(LINKFLAGS) /subsystem:console \
         /export:DetourFinishHelperProcess,@1,NONAME \

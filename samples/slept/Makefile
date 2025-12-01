@@ -43,7 +43,7 @@ $(OBJD)\slept.res : slept.rc
 
 $(BIND)\slept$(DETOURS_BITS).dll $(BIND)\slept$(DETOURS_BITS).lib: \
         $(OBJD)\slept.obj $(OBJD)\slept.res $(DEPS)
-    cl /LD $(CFLAGS) /Fe$(@R).dll /Fd$(@R).pdb \
+    clang-cl /LD $(CFLAGS) /Fe$(@R).dll /Fd$(@R).pdb \
         $(OBJD)\slept.obj $(OBJD)\slept.res\
         /link $(LINKFLAGS) /subsystem:console \
         /export:DetourFinishHelperProcess,@1,NONAME \
@@ -63,7 +63,7 @@ $(OBJD)\dslept.res : dslept.rc
 
 $(BIND)\dslept$(DETOURS_BITS).dll $(BIND)\dslept$(DETOURS_BITS).lib: \
         $(OBJD)\dslept.obj $(OBJD)\dslept.res $(DEPS)
-    cl /LD $(CFLAGS) /Fe$(@R).dll /Fd$(@R).pdb \
+    clang-cl /LD $(CFLAGS) /Fe$(@R).dll /Fd$(@R).pdb \
         $(OBJD)\dslept.obj $(OBJD)\dslept.res \
         /link $(LINKFLAGS) /subsystem:console \
         /export:DetourFinishHelperProcess,@1,NONAME \
@@ -78,7 +78,7 @@ $(OBJD)\dslept$(DETOURS_BITS).bsc : $(OBJD)\dslept.obj
 $(OBJD)\sleepold.obj : sleepold.cpp verify.cpp
 
 $(BIND)\sleepold.exe : $(OBJD)\sleepold.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\sleepold.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\sleepold.obj \
         /link $(LINKFLAGS) $(LIBS) \
         /subsystem:console /fixed:no
 
@@ -88,7 +88,7 @@ $(OBJD)\sleepold.bsc : $(OBJD)\sleepold.obj
 $(OBJD)\sleepnew.obj : sleepnew.cpp verify.cpp
 
 $(BIND)\sleepnew.exe : $(OBJD)\sleepnew.obj $(BIND)\slept$(DETOURS_BITS).lib $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\sleepnew.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\sleepnew.obj \
         /link $(LINKFLAGS) $(LIBS) \
         /subsystem:console /fixed:no $(BIND)\slept$(DETOURS_BITS).lib
 
@@ -98,7 +98,7 @@ $(OBJD)\sleepnew.bsc : $(OBJD)\sleepnew.obj
 $(OBJD)\sleepbed.obj : sleepbed.cpp verify.cpp
 
 $(BIND)\sleepbed.exe : $(OBJD)\sleepbed.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\sleepbed.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\sleepbed.obj \
         /link $(LINKFLAGS) $(LIBS) \
         /subsystem:console /fixed:no
 

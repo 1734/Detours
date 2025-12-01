@@ -37,7 +37,7 @@ $(OBJD)\trcmem.obj : trcmem.cpp
 $(OBJD)\trcmem.res : trcmem.rc
 
 $(BIND)\trcmem$(DETOURS_BITS).dll : $(OBJD)\trcmem.obj $(OBJD)\trcmem.res $(DEPS)
-    cl /LD $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl /LD $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\trcmem.obj $(OBJD)\trcmem.res \
         /link $(LINKFLAGS) /subsystem:console \
         /export:DetourFinishHelperProcess,@1,NONAME \

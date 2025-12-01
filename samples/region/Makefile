@@ -32,7 +32,7 @@ dirs:
 $(OBJD)\region.obj : region.cpp
 
 $(BIND)\region.exe : $(OBJD)\region.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\region.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\region.obj \
         /link $(LINKFLAGS) $(LIBS) /subsystem:console
 
 $(OBJD)\region.bsc : $(OBJD)\region.obj

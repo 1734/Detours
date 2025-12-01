@@ -41,7 +41,7 @@ $(OBJD)\trcapi.obj : trcapi.cpp _win32.cpp
 $(OBJD)\trcapi.res : trcapi.rc
 
 $(BIND)\trcapi$(DETOURS_BITS).dll: $(OBJD)\trcapi.obj $(OBJD)\trcapi.res $(DEPS)
-    cl /LD $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
+    clang-cl /LD $(CFLAGS) /Fe$@ /Fd$(@R).pdb \
         $(OBJD)\trcapi.obj $(OBJD)\trcapi.res \
         /link $(LINKFLAGS) /release /subsystem:console \
         /export:DetourFinishHelperProcess,@1,NONAME \
@@ -53,7 +53,7 @@ $(OBJD)\trcapi$(DETOURS_BITS).bsc : $(OBJD)\trcapi.obj
 $(OBJD)\testapi.obj : testapi.cpp trcapi.cpp _win32.cpp
 
 $(BIND)\testapi.exe : $(OBJD)\testapi.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\testapi.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\testapi.obj \
         /link $(LINKFLAGS) $(LIBS) \
         /subsystem:console /fixed:no
 

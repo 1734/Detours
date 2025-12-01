@@ -35,7 +35,7 @@ $(OBJD)\simple.res : simple.rc
 
 $(BIND)\simple$(DETOURS_BITS).dll $(BIND)\simple$(DETOURS_BITS).lib: \
         $(OBJD)\simple.obj $(OBJD)\simple.res $(DEPS)
-    cl /LD $(CFLAGS) /Fe$(@R).dll /Fd$(@R).pdb \
+    clang-cl /LD $(CFLAGS) /Fe$(@R).dll /Fd$(@R).pdb \
         $(OBJD)\simple.obj $(OBJD)\simple.res \
         /link $(LINKFLAGS) /subsystem:console \
         /export:DetourFinishHelperProcess,@1,NONAME \
@@ -48,7 +48,7 @@ $(OBJD)\simple$(DETOURS_BITS).bsc : $(OBJD)\simple.obj
 $(OBJD)\sleep5.obj : sleep5.cpp
 
 $(BIND)\sleep5.exe : $(OBJD)\sleep5.obj $(DEPS)
-    cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\sleep5.obj \
+    clang-cl $(CFLAGS) /Fe$@ /Fd$(@R).pdb $(OBJD)\sleep5.obj \
         /link $(LINKFLAGS) $(LIBS) \
         /subsystem:console
 
