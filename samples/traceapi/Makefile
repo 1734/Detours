@@ -136,7 +136,7 @@ notepad: all
     @echo -------- Should load trcapi$(DETOURS_BITS).dll dynamically using withdll.exe ------------
     $(BIND)\withdll -d:$(BIND)\trcapi$(DETOURS_BITS).dll $(SYSTEMROOT)\notepad.exe
     @echo -------- Log from syelog -------------
-    wc test.txt
+#     wc test.txt
 
 ie: all
     @echo -------- Logging output to test.txt ------------

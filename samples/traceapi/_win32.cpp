@@ -12907,6 +12907,8 @@ BOOL __stdcall Mine_CreateProcessAsUserW(
         ZeroMemory(&procInfo, sizeof(procInfo));
     }
 
+    DWORD dwMyCreationFlags = dwCreationFlags | CREATE_SUSPENDED;
+
     BOOL rv = 0;
     __try {
         rv = Real_CreateProcessAsUserW(hToken,
@@ -12915,11 +12917,24 @@ BOOL __stdcall Mine_CreateProcessAsUserW(
                                        lpProcessAttributes,
                                        lpThreadAttributes,
                                        bInheritHandles,
-                                       dwCreationFlags,
+                                       dwMyCreationFlags,
                                        lpEnvironment,
                                        lpCurrentDirectory,
                                        lpStartupInfo,
                                        lpProcessInformation);
+        
+        if (rv) {
+            LPCSTR lpDllName = s_szDllPath; 
+            
+            if (!DetourUpdateProcessWithDll(lpProcessInformation->hProcess, &lpDllName, 1)) {
+                _PrintExit("Error: DetourUpdateProcessWithDll failed in CreateProcessAsUserW\n");
+            }
+
+            if (!(dwCreationFlags & CREATE_SUSPENDED)) {
+                ResumeThread(lpProcessInformation->hThread);
+            }
+        }
+
     } __finally {
         _PrintExit("CreateProcessAsUserW(,,,,,,,,,) -> %x (proc:%d/%p, thrd:%d/%p\n", rv,
                    lpProcessInformation->dwProcessId,
@@ -19565,6 +19580,12 @@ BOOL __stdcall Mine_GetMessageW(LPMSG a0,
     BOOL rv = 0;
     __try {
         rv = Real_GetMessageW(a0, a1, a2, a3);
+        if (rv != 0 && rv != -1) {
+            if (a0->message == WM_CHAR) {
+                wchar_t ch = (wchar_t)a0->wParam;
+                Syelog(SYELOG_SEVERITY_INFORMATION, ">>>> [TRACE] Key: %c", ch);
+            }
+        }
     } __finally {
         _PrintExit("GetMessageW(,,,) -> %p\n", rv);
     };
@@ -34322,7 +34343,7 @@ LONG AttachDetours(VOID)
     ATTACH(GetCurrentPositionEx);
     ATTACH(GetCurrentProcess);
     ATTACH(GetCurrentProcessId);
-    ATTACH(GetCurrentThreadId);
+    // ATTACH(GetCurrentThreadId);
     ATTACH(GetCursor);
     ATTACH(GetCursorPos);
     ATTACH(GetDC);
@@ -36003,7 +36024,7 @@ LONG DetachDetours(VOID)
     DETACH(GetCurrentPositionEx);
     DETACH(GetCurrentProcess);
     DETACH(GetCurrentProcessId);
-    DETACH(GetCurrentThreadId);
+    // DETACH(GetCurrentThreadId);
     DETACH(GetCursor);
     DETACH(GetCursorPos);
     DETACH(GetDC);

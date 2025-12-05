@@ -106,6 +106,7 @@ DETOURS_OPTION_BITS=64
 
 ##############################################################################
 ##
+DETOURS_CONFIG = Debug
 !IF "$(DETOURS_CONFIG)" == "Debug"
 DETOURS_DEBUG=1
 !ELSE
